@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexGen Solver | Global Hub</title>
+    <style>
+        body { 
+            background: radial-gradient(circle, #111, #000); 
+            color: #00d4ff; 
+            font-family: 'Segoe UI', sans-serif; 
+            display: flex; align-items: center; justify-content: center;
+            height: 100vh; margin: 0; text-align: center;
+        }
+        .container { 
+            border: 2px solid #00d4ff; padding: 40px; border-radius: 20px; 
+            background: rgba(0, 212, 255, 0.05); box-shadow: 0 0 30px #00d4ff; 
+            max-width: 85%;
+        }
+        h1 { font-size: 2.2rem; letter-spacing: 3px; text-shadow: 0 0 15px #00d4ff; margin-bottom: 10px; }
+        p { color: #fff; font-size: 1.1rem; line-height: 1.6; margin-bottom: 25px; }
+        .btn { 
+            background: #00d4ff; color: #000; padding: 15px 30px; 
+            border: none; font-weight: bold; border-radius: 50px; 
+            cursor: pointer; font-size: 1.1rem; transition: 0.3s;
+            width: 100%; box-shadow: 0 5px 15px rgba(0, 212, 255, 0.4);
+        }
+        .btn:active { transform: scale(0.95); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>NEXGEN SOLVER 🚀</h1>
+        <p>दुनिया की हर जटिल समस्या का समाधान, अब आपके मोबाइल से।</p>
+        <button class="btn" onclick="start()">INITIALIZE MISSION</button>
+    </div>
+
+    <script>
+        function start() {
+            alert("बधाई हो! NexGen Solver सक्रिय हो चुका है।\nएलन मस्क से भी बड़ी शुरुआत हो गई है!");
+        }
+    </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexGen Solver | Global Education Hub</title>
+    <style>
+        body { background: #000; color: #00d4ff; font-family: 'Segoe UI', sans-serif; text-align: center; padding: 20px; }
+        .hero { border: 2px solid #00d4ff; padding: 30px; border-radius: 20px; box-shadow: 0 0 30px #00d4ff; background: rgba(0,0,0,0.8); }
+        input, textarea { width: 90%; padding: 15px; margin: 10px 0; background: #111; border: 1px solid #00d4ff; color: #fff; border-radius: 10px; }
+        .btn { background: #00d4ff; color: #000; padding: 15px 30px; border: none; font-weight: bold; border-radius: 50px; cursor: pointer; width: 95%; font-size: 1.1rem; }
+        #solution-area { margin-top: 30px; text-align: left; background: #111; padding: 20px; border-radius: 10px; display: none; border-left: 5px solid #00ff00; }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <h1>NEXGEN SOLVER 🚀</h1>
+        <p>दुनिया की किसी भी समस्या का समाधान यहाँ लिखें:</p>
+        
+        <input type="text" id="studentName" placeholder="अपना नाम (Student Name)">
+        <textarea id="problemDesc" rows="4" placeholder="अपनी समस्या या जो आप पढ़ना चाहते हैं वो यहाँ लिखें..."></textarea>
+        
+        <button class="btn" onclick="submitProblem()">SOLVE GLOBALLY</button>
+
+        <div id="solution-area">
+            <h3 style="color: #00ff00;">AI Solution Generated:</h3>
+            <p id="aiResponse" style="color: #fff;"></p>
+        </div>
+    </div>
+
+    <script>
+        function submitProblem() {
+            const name = document.getElementById('studentName').value;
+            const problem = document.getElementById('problemDesc').value;
+
+            if(name === "" || problem === "") {
+                alert("कृपया नाम और समस्या दोनों भरें!");
+                return;
+            }
+
+            // Reality: यहाँ असली AI API (OpenAI) कनेक्ट होती है
+            document.getElementById('solution-area').style.display = 'block';
+            document.getElementById('aiResponse').innerText = `नमस्ते ${name}, NexGen Solver आपकी समस्या: "${problem}" पर काम कर रहा है। पूरी दुनिया के वैज्ञानिक और हमारा AI इंजन इसे 24 घंटे में हल कर देगा।`;
+            
+            alert("आपका डेटा ग्लोबल सर्वर पर सुरक्षित भेज दिया गया है!");
+        }
+    </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexGen Solver | Global Hub</title>
+    <link rel="stylesheet" href="style.css"> <!-- स्टाइल फाइल को जोड़ना -->
+</head>
+<body>
+    <div class="main-container">
+        <header>
+            <h1 class="logo">NEXGEN <span>SOLVER</span></h1>
+            <p class="tagline">दुनिया की समस्याओं का अंत, शिक्षा से शुरुआत।</p>
+        </header>
+
+        <section class="action-box">
+            <input type="text" id="userName" placeholder="अपना नाम (Student Name)">
+            <select id="category">
+                <option value="education">शिक्षा (Education)</option>
+                <option value="science">विज्ञान (Science)</option>
+                <option value="business">बिजनेस (Business)</option>
+            </select>
+            <textarea id="problemInput" placeholder="अपनी समस्या विस्तार में लिखें..."></textarea>
+            <button class="btn-solve" onclick="sendToGlobalServer()">SOLVE WITH AI</button>
+        </section>
+
+        <div id="statusBoard" class="status-board">
+            <h3>ग्लोबल स्टेटस: <span id="syncStatus">Offline</span></h3>
+            <div id="output"></div>
+        </div>
+    </div>
+    <script src="script.js"></script> <!-- दिमाग (Logic) को जोड़ना -->
+</body>
+</html>
+body { background: #050505; color: #fff; font-family: 'Arial', sans-serif; margin: 0; }
+.main-container { padding: 20px; text-align: center; }
+.logo { font-size: 3rem; color: #00d4ff; text-shadow: 0 0 20px #00d4ff; }
+.logo span { color: #fff; }
+.tagline { color: #888; margin-bottom: 30px; }
+
+.action-box { background: #111; padding: 30px; border-radius: 20px; border: 1px solid #333; max-width: 600px; margin: auto; }
+input, select, textarea { width: 100%; padding: 15px; margin: 10px 0; background: #000; border: 1px solid #00d4ff; color: #fff; border-radius: 10px; box-sizing: border-box; }
+.btn-solve { width: 100%; padding: 20px; background: #00d4ff; border: none; border-radius: 50px; font-weight: bold; font-size: 1.2rem; cursor: pointer; transition: 0.3s; }
+.btn-solve:hover { box-shadow: 0 0 30px #00d4ff; transform: scale(1.02); }
+
+.status-board { margin-top: 40px; padding: 20px; background: #1a1a1a; border-radius: 15px; display: none; }
+#output { color: #00ff00; font-family: 'Courier New', monospace; line-height: 1.5; }
+function sendToGlobalServer() {
+    const name = document.getElementById('userName').value;
+    const problem = document.getElementById('problemInput').value;
+    const cat = document.getElementById('category').value;
+
+    if (!name || !problem) {
+        alert("कृपया पूरी जानकारी भरें ताकि दुनिया आपकी मदद कर सके!");
+        return;
+    }
+
+    // स्टेटस बोर्ड दिखाना
+    document.getElementById('statusBoard').style.display = 'block';
+    document.getElementById('syncStatus').innerText = "Connecting to Global Node...";
+    document.getElementById('syncStatus').style.color = "yellow";
+
+    // आर्टिफिशियल इंटेलिजेंस सिमुलेशन
+    setTimeout(() => {
+        document.getElementById('syncStatus').innerText = "Online & Processing";
+        document.getElementById('syncStatus').style.color = "#00ff00";
+        
+        document.getElementById('output').innerHTML = `
+            <p>> Student Verified: ${name}</p>
+            <p>> Task Category: ${cat}</p>
+            <p>> Problem Analyzed: "${problem}"</p>
+            <p>> Result: NexGen AI ने आपकी समस्या को ग्लोबल डेटाबेस में दर्ज कर लिया है। समाधान खोजने के लिए 120+ वैज्ञानिक जुड़े हुए हैं।</p>
+        `;
+        
+        alert("Data Secured! आपका आईडिया अब इंटरनेट के 'Cloud' पर सुरक्षित है।");
+    }, 2000);
+}
+<!-- Google Firebase SDK (असली क्लाउड कनेक्शन) -->
+<script src="https://gstatic.com"></script>
+<script src="https://gstatic.com"></script>
+// 1. एलन मस्क की तरह अपना 'Global Cloud Configuration' सेटअप करें
+// (नोट: असली ऐप के लिए आपको Firebase से अपनी खुद की API Key लेनी होगी)
+const firebaseConfig = {
+    apiKey: "YOUR_API_KEY",
+    authDomain: "://firebaseapp.com",
+    databaseURL: "https://firebaseio.com",
+    projectId: "nexgen-solver",
+    storageBucket: "://appspot.com",
+    messagingSenderId: "123456789",
+    appId: "1:123456789:web:abcdefgh"
+};
+
+// 2. डेटाबेस को सक्रिय (Initialize) करें
+firebase.initializeApp(firebaseConfig);
+const database = firebase.database();
+
+// 3. दुनिया भर से डेटा रिसीव करने और सेव करने वाला फंक्शन
+function sendToGlobalServer() {
+    const name = document.getElementById('userName').value;
+    const problem = document.getElementById('problemInput').value;
+    const timestamp = new Date().getTime(); // समय नोट करना
+
+    if (!name || !problem) {
+        alert("डेटा अधूरा है! कृपया पूरा भरें।");
+        return;
+    }
+
+    // 4. असली जादू: डेटा को क्लाउड पर भेजना
+    database.ref('global_problems/' + timestamp).set({
+        student_name: name,
+        problem_description: problem,
+        status: "Pending_Review",
+        time: new Date().toLocaleString()
+    }, (error) => {
+        if (error) {
+            alert("सर्वर एरर! इंटरनेट चेक करें।");
+        } else {
+            document.getElementById('statusBoard').style.display = 'block';
+            document.getElementById('output').innerHTML = `
+                <p style="color: #00ff00;">> SUCCESS: डेटा क्लाउड पर पहुँच गया!</p>
+                <p>> ID: ${timestamp}</p>
+                <p>> अब पूरी दुनिया के वैज्ञानिक इसे देख सकते हैं।</p>
+            `;
+            alert("बधाई हो! आपकी समस्या अब 'Global Database' का हिस्सा है।");
+        }
+    });
+}
+<!-- ग्लोबल फीड सेक्शन -->
+<div class="feed-section">
+    <h2>🌍 Global Live Problems</h2>
+    <div id="problemFeed">
+        <p style="color: #555;">डेटा लोड हो रहा है... ग्लोबल नेटवर्क से जुड़ रहे हैं।</p>
+    </div>
+</div>
+.feed-section { margin-top: 50px; text-align: left; max-width: 600px; margin-left: auto; margin-right: auto; }
+.problem-card { 
+    background: #111; border-left: 4px solid #00d4ff; 
+    padding: 20px; margin-bottom: 15px; border-radius: 10px;
+    animation: fadeIn 0.5s ease-in;
+}
+.problem-card h4 { color: #00d4ff; margin: 0; font-size: 1.2rem; }
+.problem-card p { color: #ccc; margin: 10px 0; }
+.problem-card .time { color: #555; font-size: 0.8rem; }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+// दुनिया भर से डेटा खींचने वाला फंक्शन
+function loadGlobalFeed() {
+    const feedContainer = document.getElementById('problemFeed');
+
+    // 'global_problems' फोल्डर में होने वाले हर बदलाव पर नज़र रखें
+    database.ref('global_problems').on('value', (snapshot) => {
+        feedContainer.innerHTML = ""; // पुराना डेटा साफ़ करें
+        
+        snapshot.forEach((childSnapshot) => {
+            const data = childSnapshot.val();
+            
+            // हर समस्या के लिए एक नया 'कार्ड' बनाना
+            const card = `
+                <div class="problem-card">
+                    <h4>🚀 Student: ${data.student_name}</h4>
+                    <p>${data.problem_description}</p>
+                    <div class="time">कठिनाई सुलझाई जा रही है... | ${data.time}</div>
+                </div>
+            `;
+            feedContainer.innerHTML = card + feedContainer.innerHTML;
+        });
+    });
+}
+
+// वेबसाइट खुलते ही फीड लोड करना शुरू करें
+window.onload = loadGlobalFeed;
+<!-- ग्लोबल लीडरबोर्ड: कौन है नंबर #1 सॉल्वर? -->
+<div class="leaderboard-section">
+    <h2>🏆 Global Top Solvers</h2>
+    <table id="leaderboard">
+        <tr>
+            <th>Rank</th>
+            <th>Name</th>
+            <th>Problems Solved</th>
+            <th>Points (Earned $)</th>
+        </tr>
+        <!-- यहाँ डेटा ऑटोमैटिक लोड होगा -->
+    </table>
+</div>
+
+<div class="user-dashboard">
+    <h3>आपकी प्रोफाइल: <span id="userPoints">0</span> Points</h3>
+    <p style="font-size: 0.8rem; color: #888;">1000 Points = $10 Reward (Paypal/Crypto)</p>
+.leaderboard-section { margin-top: 40px; background: #0a0a0a; padding: 20px; border-radius: 15px; border: 1px solid #00d4ff; }
+table { width: 100%; border-collapse: collapse; margin-top: 15px; color: #fff; }
+th, td { padding: 12px; border-bottom: 1px solid #222; text-align: left; }
+th { color: #00d4ff; text-transform: uppercase; font-size: 0.8rem; }
+.user-dashboard { margin-top: 30px; padding: 15px; background: linear-gradient(90deg, #00d4ff, #0044ff); color: #000; font-weight: bold; border-radius: 10px; }
+// यूजर के पॉइंट्स ट्रैक करने के लिए
+let currentPoints = 0;
+
+function rewardSolver(solverName) {
+    // एलन मस्क की तरह 'Points System' डेटाबेस में अपडेट करना
+    const pointsRef = database.ref('leaderboard/' + solverName);
+    
+    pointsRef.transaction((currentValue) => {
+        return (currentValue || 0) + 10; // हर समाधान पर 10 पॉइंट्स
+    }, (error) => {
+        if (!error) {
+            currentPoints += 10;
+            document.getElementById('userPoints').innerText = currentPoints;
+            alert("बधाई हो! आपने 10 पॉइंट्स ($) कमाए हैं।");
+            updateLeaderboard();
+        }
+    });
+}
+
+// लीडरबोर्ड को लाइव अपडेट करना
+function updateLeaderboard() {
+    database.ref('leaderboard').orderByValue().limitToLast(5).on('value', (snapshot) => {
+        const table = document.getElementById('leaderboard');
+        table.innerHTML = `<tr><th>Rank</th><th>Name</th><th>Points</th></tr>`;
+        
+        let rank = 1;
+        snapshot.forEach((child) => {
+            const row = `<tr><td>#${rank}</td><td>${child.key}</td><td>${child.val()}</td></tr>`;
+            table.innerHTML = row + table.innerHTML;
+            rank++;
+        });
+    });
+}
+
+// साइट शुरू होते ही लीडरबोर्ड लोड करें
+window.onload = () => {
+    loadGlobalFeed();
+    updateLeaderboard();
+};
+<!-- ग्लोबल फिजिक्स लैब -->
+<div class="physics-lab">
+    <h2>⚛️ Global Physics Engine</h2>
+    <p>किसी भी भौतिकी (Physics) की समस्या का सूत्र (Formula) और हल यहाँ पाएं:</p>
+    <select id="physicsTopic">
+        <option value="motion">गति के नियम (Laws of Motion)</option>
+        <option value="gravity">गुरुत्वाकर्षण (Gravity - G)</option>
+        <option value="energy">ऊर्जा (Einstein: E=mc²)</option>
+        <option value="electricity">विद्युत (Ohm's Law)</option>
+    </select>
+    <input type="number" id="val1" placeholder="पहली वैल्यू (e.g. Mass)">
+    <input type="number" id="val2" placeholder="दूसरी वैल्यू (e.g. Acceleration)">
+    <button class="btn-solve" onclick="calculatePhysics()">CALCULATE GLOBALLY</button>
+    
+    <div id="physicsResult" class="result-box"></div>
+</div>
+.physics-lab { margin-top: 50px; padding: 30px; background: #001a1a; border: 2px dashed #00ffcc; border-radius: 20px; }
+.result-box { margin-top: 20px; padding: 15px; background: #000; color: #00ff00; font-family: 'Courier New', monospace; border-radius: 10px; display: none; }
+input[type="number"] { width: 45%; display: inline-block; margin: 5px; }
+function calculatePhysics() {
+    const topic = document.getElementById('physicsTopic').value;
+    const v1 = parseFloat(document.getElementById('val1').value);
+    const v2 = parseFloat(document.getElementById('val2').value);
+    const resBox = document.getElementById('physicsResult');
+    
+    if (isNaN(v1) || isNaN(v2)) {
+        alert("कृपया सही अंक (Numbers) भरें!");
+        return;
+    }
+
+    let result = "";
+    let formula = "";
+
+    // एलन मस्क लेवल फिजिक्स कैलकुलेशन
+    switch(topic) {
+        case "motion":
+            result = v1 * v2; // F = m * a
+            formula = "Force (F) = mass × acceleration";
+            break;
+        case "gravity":
+            result = (6.674 * Math.pow(10, -11) * v1 * v2); // Simplified
+            formula = "Gravitational Force (G * m1 * m2)";
+            break;
+        case "energy":
+            const c = 299792458; // प्रकाश की गति
+            result = v1 * Math.pow(c, 2); // E = mc²
+            formula = "Energy (E) = mass × c²";
+            break;
+        case "electricity":
+            result = v1 * v2; // V = I * R
+            formula = "Voltage (V) = Current × Resistance";
+            break;
+    }
+
+    resBox.style.display = "block";
+    resBox.innerHTML = `
+        <p>> Formula Used: ${formula}</p>
+        <p>> Global Calculation: ${result.toExponential(4)} Units</p>
+        <p style="color: #fff;">NexGen Solver ने यह समस्या सुलझा दी है!</p>
+    `;
+    
+    // डेटाबेस में सेव करना ताकि दुनिया देख सके
+    database.ref('physics_solutions/').push({
+        topic: topic,
+        result: result,
+        time: new Date().toLocaleString()
+    });
+}
+<!-- ग्लोबल कॉन्सेप्ट रिकॉर्डिंग -->
+<div class="concept-vault">
+    <h2>🧠 Global Concept Vault</h2>
+    <p>अपना क्रांतिकारी विचार (Core Concept) यहाँ रिकॉर्ड करें:</p>
+    
+    <input type="text" id="conceptTitle" placeholder="विषय का नाम (e.g. Quantum Mechanics)">
+    <textarea id="conceptBody" rows="5" placeholder="अपना पूरा कॉन्सेप्ट विस्तार से यहाँ लिखें..."></textarea>
+    
+    <div class="controls">
+        <button class="btn-record" onclick="saveConcept()">🔒 SECURE ON CLOUD</button>
+        <button class="btn-view" onclick="toggleLibrary()">📚 VIEW GLOBAL LIBRARY</button>
+    </div>
+
+    <!-- सेव किए गए कॉन्सेप्ट्स यहाँ दिखेंगे -->
+    <div id="conceptLibrary" class="library-box">
+        <h3>हाल के रिकॉर्ड किए गए कॉन्सेप्ट्स:</h3>
+        <ul id="conceptList"></ul>
+    </div>
+</div>
+.concept-vault { margin-top: 50px; padding: 30px; background: #000; border: 1px solid #333; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.5); }
+#conceptBody { background: #080808; border: 1px solid #444; color: #fff; font-size: 1rem; line-height: 1.6; }
+.btn-record { background: linear-gradient(90deg, #ff0055, #ff00aa); color: #fff; border: none; padding: 15px 25px; border-radius: 10px; cursor: pointer; font-weight: bold; }
+.btn-view { background: #222; color: #fff; border: 1px solid #444; padding: 15px 25px; border-radius: 10px; margin-left: 10px; cursor: pointer; }
+.library-box { margin-top: 30px; text-align: left; display: none; border-top: 1px solid #333; padding-top: 20px; }
+#conceptList { list-style: none; padding: 0; color: #00d4ff; }
+#conceptList li { background: #111; padding: 15px; margin-bottom: 10px; border-radius: 8px; border-left: 3px solid #ff0055; }
+// कॉन्सेप्ट को क्लाउड पर सेव करना
+function saveConcept() {
+    const title = document.getElementById('conceptTitle').value;
+    const body = document.getElementById('conceptBody').value;
+    const time = new Date().toLocaleString();
+
+    if (!title || !body) {
+        alert("कृपया टाइटल और कॉन्सेप्ट दोनों भरें!");
+        return;
+    }
+
+    // एलन मस्क की तरह डेटा को क्लाउड पर परमानेंट स्टोर करना
+    const conceptRef = database.ref('global_concepts/').push();
+    
+    conceptRef.set({
+        title: title,
+        description: body,
+        recorded_at: time,
+        author: "NexGen Member"
+    }, (error) => {
+        if (error) {
+            alert("डेटा सेव नहीं हो सका। सर्वर एरर!");
+        } else {
+            alert("🚀 सफलता! आपका कॉन्सेप्ट अब दुनिया के सबसे सुरक्षित डेटाबेस में है।");
+            document.getElementById('conceptTitle').value = "";
+            document.getElementById('conceptBody').value = "";
+            loadLibrary(); // लाइब्रेरी अपडेट करें
+        }
+    });
+}
+
+// सेव किए गए कॉन्सेप्ट्स को डेटाबेस से पढ़ना
+function loadLibrary() {
+    const list = document.getElementById('conceptList');
+    database.ref('global_concepts/').limitToLast(10).on('value', (snapshot) => {
+        list.innerHTML = "";
+        snapshot.forEach((child) => {
+            const data = child.val();
+            const item = `<li><strong>${data.title}</strong><br><small>${data.recorded_at}</small><p>${data.description}</p></li>`;
+            list.innerHTML = item + list.innerHTML;
+        });
+    });
+}
+
+function toggleLibrary() {
+    const lib = document.getElementById('conceptLibrary');
+    lib.style.display = (lib.style.display === "none") ? "block" : "none";
+    if(lib.style.display === "block") loadLibrary();
+}
+<!-- Global Knowledge Engine -->
+<div class="knowledge-hub">
+    <h2>🌐 Global Knowledge Engine</h2>
+    <p>दुनिया की कोई भी जानकारी (Science, History, Tech) यहाँ खोजें:</p>
+    
+    <div class="search-box">
+        <input type="text" id="searchQuery" placeholder="क्या जानना चाहते हैं? (e.g. Black Hole, AI, India)">
+        <button class="btn-search" onclick="searchWorldKnowledge()">SEARCH WORLD</button>
+    </div>
+
+    <!-- Result -->
+    <div id="knowledgeResult" class="knowledge-display">
+        <p style="color:#555;">आपका ज्ञान यहाँ लोड होगा...</p>
+    </div>
+</div>
+
+<script>
+function searchWorldKnowledge() {
+    let query = document.getElementById("searchQuery").value;
+
+    if(query === ""){
+        document.getElementById("knowledgeResult").innerHTML = "कृपया कोई विषय लिखें।";
+        return;
+    }
+
+    fetch("https://en.wikipedia.org/api/rest_v1/page/summary/" + query)
+    .then(response => response.json())
+    .then(data => {
+        if(data.extract){
+            document.getElementById("knowledgeResult").innerHTML =
+                "<h3>" + data.title + "</h3><p>" + data.extract + "</p>";
+        } else {
+            document.getElementById("knowledgeResult").innerHTML =
+                "जानकारी नहीं मिली।";
+        }
+    })
+    .catch(error => {
+        document.getElementById("knowledgeResult").innerHTML =
+            "Error loading knowledge.";
+    });
+}
+</script>
+function searchWorldKnowledge() {
+    let query = document.getElementById("searchQuery").value;
+
+    if(query === ""){
+        return;
+    }
+
+    fetch("https://en.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(query))
+    .then(response => response.json())
+    .then(data => {
+        document.getElementById("knowledgeResult").innerHTML =
+        "<h3>" + data.title + "</h3><p>" + data.extract + "</p>";
+    });
+}
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<title>World Knowledge Engine</title>
+
+<style>
+body{
+font-family: Arial;
+background:#f2f2f2;
+text-align:center;
+padding:40px;
+}
+
+.knowledge-box{
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+max-width:700px;
+margin:auto;
+}
+
+input{
+width:70%;
+padding:12px;
+font-size:16px;
+}
+
+button{
+padding:12px 20px;
+background:#007bff;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+.result{
+margin-top:30px;
+text-align:left;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="knowledge-box">
+
+<h2>🌍 Global Knowledge Engine</h2>
+
+<p>Biology • Physics • Space • Technology • History</p>
+
+<input id="search" placeholder="Search world knowledge...">
+
+<button onclick="searchKnowledge()">Search</button>
+
+<div id="result" class="result"></div>
+
+</div>
+
+<script>
+
+function searchKnowledge(){
+
+let query = document.getElementById("search").value;
+
+document.getElementById("result").innerHTML = "Loading knowledge...";
+
+fetch("https://en.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(query))
+
+.then(res => res.json())
+
+.then(data =>{
+
+if(data.extract){
+
+document.getElementById("result").innerHTML =
+"<h3>"+data.title+"</h3>" +
+"<p>"+data.extract+"</p>" +
+"<a href='"+data.content_urls.desktop.page+"' target='_blank'>Read More</a>";
+
+}else{
+
+document.getElementById("result").innerHTML="Knowledge not found.";
+
+}
+
+})
+
+.catch(()=>{
+
+document.getElementById("result").innerHTML="Error loading knowledge.";
+
+})
+
+}
+
+</script>
+
+</body>
+</html>
+<div class="controls">
+    <button onclick="toggleDarkMode()" id="modeBtn">🌙 Dark Mode</button>
+    <button onclick="startVoiceSearch()" id="voiceBtn">🎤 Voice Search</button>
+</div>
+
+<input type="text" id="searchQuery" placeholder="यहाँ बोलकर या लिखकर खोजें...">
+
+<script>
+
+// 🌙 Dark Mode Toggle
+function toggleDarkMode() {
+
+    document.body.classList.toggle("dark-mode");
+
+    let btn = document.getElementById("modeBtn");
+
+    if(document.body.classList.contains("dark-mode")){
+        btn.innerText = "☀️ Light Mode";
+    }else{
+        btn.innerText = "🌙 Dark Mode";
+    }
+}
+
+
+// 🎤 Voice Search
+function startVoiceSearch(){
+
+    const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+
+    recognition.lang = "hi-IN";   // Hindi voice
+    recognition.start();
+
+    recognition.onresult = function(event){
+
+        let voiceText = event.results[0][0].transcript;
+
+        document.getElementById("searchQuery").value = voiceText;
+
+        // चाहें तो यहाँ search function भी चला सकते हैं
+        // searchWorldKnowledge();
+
+    };
+
+}
+
+</script>
+
+<style>
+
+.dark-mode{
+background:#121212;
+color:whit
+
+}
+
+.controls{
+margin:20px;
+}
+
+button{
+padding:10px 15px;
+margin:5px;
+cursor:pointer;
+}
+
+</style>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AI Knowledge Engine</title>
+
+<style>
+
+body{
+font-family: Arial;
+background:#f5f5f5;
+text-align:center;
+padding:40px;
+}
+
+.dark-theme{
+background:#121212;
+color:white;
+}
+
+.container{
+max-width:800px;
+margin:auto;
+background:whit
+padding:30px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+.dark-theme .container{
+background:#1e1e1e;
+}
+
+input{
+width:60%;
+padding:10px;
+}
+
+button{
+padding:10px 15px;
+margin:5px;
+cursor:pointer;
+}
+
+.result{
+margin-top:20px;
+text-align:left;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>🌍 AI Global Knowledge Engine</h1>
+
+<button onclick="toggleDark()">🌙 Dark Mode</button>
+<button onclick="voiceSearch()">🎤 Voice</button>
+
+<div class="container">
+
+<input id="search" placeholder="Ask anything about Biology, Physics, Space...">
+
+<button onclick="searchKnowledge()">Search</button>
+
+<div id="result" class="result"></div>
+
+</div>
+
+<script>
+
+function toggleDark(){
+document.body.classList.toggle("dark-theme");
+}
+
+function voiceSearch(){
+
+const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+
+recognition.lang="en-US";
+recognition.start();
+
+recognition.onresult=function(event){
+
+let text=event.results[0][0].transcript;
+
+document.getElementById("search").value=text;
+
+searchKnowledge();
+
+}
+
+}
+
+function searchKnowledge(){
+
+let query=document.getElementById("search").value;
+
+document.getElementById("result").innerHTML="Loading knowledge...";
+
+fetch("https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(query))
+
+.then(res=>res.json())
+
+.then(data=>{
+
+if(data.extract){
+
+document.getElementById("result").innerHTML=
+
+"<h2>"+data.title+"</h2>"+
+"<p>"+data.extract+"</p>"+
+"<a href='"+data.content_urls.desktop.page+"' target='_blank'>Read Full Article</a>";
+
+}else{
+
+document.getElementById("result").innerHTML="Knowledge not found.";
+
+}
+
+})
+
+}
+
+</script>
+
+</body>
+</html>
+<div class="ai-brain">
+
+<h2>🧠 AI Brain</h2>
+
+<input type="text" id="aiQuestion" placeholder="Ask anything about science, biology, physics...">
+
+<button onclick="askAI()">Ask AI</button>
+
+<div id="aiAnswer"></div>
+
+</div>
+
+<script>
+
+function askAI(){
+
+let q = document.getElementById("aiQuestion").value.toLowerCase();
+
+let answer = "Sorry, I don't know yet.";
+
+if(q.includes("biology")){
+answer = "Biology is the scientific study of life and living organisms.";
+}
+
+else if(q.includes("physics")){
+answer = "Physics studies matter, energy, motion and forces.";
+}
+
+else if(q.includes("ai")){
+answer = "Artificial Intelligence is technology that allows machines to learn and make decisions.";
+}
+
+else if(q.includes("earth")){
+answer = "Earth is the third planet from the Sun and the only known planet with life.";
+}
+
+document.getElementById("aiAnswer").innerHTML = answer;
+
+}
+
+</script>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Global Science Hub</title>
+
+<style>
+
+body{
+font-family: Arial;
+background:#f4f4f4;
+text-align:center;
+padding:30px;
+}
+
+.dark{
+background:#121212;
+color:white;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0 0 15px rgba(0,0,0,0.2);
+}
+
+.dark .container{
+background:#1e1e1e;
+}
+
+input{
+width:60%;
+padding:10px;
+font-size:16px;
+}
+
+button{
+padding:10px 15px;
+margin:5px;
+cursor:pointer;
+}
+
+.result{
+margin-top:20px;
+text-align:left;
+}
+
+textarea{
+width:100%;
+height:120px;
+margin-top:10px;
+}
+
+.controls{
+margin-bottom:15px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>🔬 Global Science Knowledge Hub</h1>
+
+<div class="controls">
+<button onclick="toggleDark()">🌙 Dark Mode</button>
+<button onclick="voiceSearch()">🎤 Voice</button>
+</div>
+
+<div class="container">
+
+<input id="search" placeholder="Search Biology, Physics, AI...">
+
+<button onclick="searchKnowledge()">Search</button>
+
+<div id="result" class="result"></div>
+
+<h3>🧠 Ask AI</h3>
+
+<input id="aiQuestion" placeholder="Ask science question">
+
+<button onclick="askAI()">Ask</button>
+
+<div id="aiAnswer"></div>
+
+<h3>📝 Research Notes</h3>
+
+<textarea placeholder="Write your research ideas..."></textarea>
+
+</div>
+
+<script>
+
+function toggleDark(){
+document.body.classList.toggle("dark");
+}
+
+function voiceSearch(){
+
+const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+
+recognition.start();
+
+recognition.onresult=function(event){
+
+let text=event.results[0][0].transcript;
+
+document.getElementById("search").value=text;
+
+searchKnowledge();
+
+}
+
+}
+
+function searchKnowledge(){
+
+let query=document.getElementById("search").value;
+
+document.getElementById("result").innerHTML="Loading knowledge...";
+
+fetch("https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(query))
+
+.then(res=>res.json())
+
+.then(data=>{
+
+if(data.extract){
+
+document.getElementById("result").innerHTML=
+"<h2>"+data.title+"</h2>"+
+"<p>"+data.extract+"</p>";
+
+}else{
+
+document.getElementById("result").innerHTML="No data found";
+
+}
+
+})
+
+}
+
+function askAI(){
+
+let q=document.getElementById("aiQuestion").value.toLowerCase();
+
+let ans="I don't know yet.";
+
+if(q.includes("biology")){
+ans="Biology studies living organisms.";
+}
+
+else if(q.includes("physics")){
+ans="Physics studies matter, energy and forces.";
+}
+
+else if(q.includes("ai")){
+ans="Artificial Intelligence allows machines to learn.";
+}
+
+document.getElementById("aiAnswer").innerHTML=ans;
+
+}
+
+</script>
+
+</body>
+</html>
